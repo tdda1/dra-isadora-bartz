@@ -1,0 +1,37 @@
+/* League Spartan, licença OFL 1.1 em licencas/ */
+@font-face{font-family:"League Spartan";src:url(../assets/league-spartan.woff2) format("woff2");font-weight:500 700;font-display:swap}
+:root{--vinho:#1c0508;--creme:#fff3e2;--ouro:#ffb347}
+*{box-sizing:border-box}
+html{background:var(--vinho);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--creme);font:500 18px/1.3 "League Spartan","Futura",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.palco{position:relative;height:100svh;min-height:320px;overflow:hidden;overflow:clip;background:var(--vinho)}
+.palco canvas,.ceu,.noite{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ceu{background:url(../assets/ceu.webp) 50% 0/cover}
+.noite{opacity:.34;background:radial-gradient(120% 62% at 50% 0,#5a1412,rgb(50 10 14/.96) 55%,#1c0508)}
+.texto{position:absolute;inset:auto 0 0;padding:0 22px max(3.4svh,18px)}
+.texto:before{content:"";position:absolute;inset:-110px 0 0;background:linear-gradient(transparent,rgb(28 5 8/.50) 104px,rgb(28 5 8/.64) 45%,rgb(28 5 8/.84) 74%,var(--vinho))}
+.texto>*{position:relative}
+.frase{margin:0;font-weight:600;font-size:clamp(29px,min(9.8vw,5.4svh),72px);line-height:1.04;letter-spacing:-.018em}
+.frase span{display:block;width:max-content;max-width:100%}
+.oficio{margin:0;padding:.5svh 0 0;font-size:18px;line-height:22px}
+.anima .frase span,.anima .oficio{will-change:transform,opacity}
+/* chamadas lisas: o fogo fica só na cena */
+.chamadas{display:flex;flex-wrap:wrap;gap:8px 22px;margin:max(1.6svh,10px) 0 0}
+.chamada{display:inline-flex;align-items:center;min-height:48px;color:var(--creme);font-weight:600;font-size:18px;line-height:22px;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.cheia{padding:2px 20px 0;border-radius:8px;background:var(--ouro);color:var(--vinho);transition:background-color .2s}
+.fina span{border-bottom:1px solid;padding-bottom:2px;transition:color .2s}
+@media (hover:hover){.cheia:hover{background:#ffc676}.fina:hover span{color:var(--ouro)}}
+.chamada:focus-visible{outline:2px solid var(--creme);outline-offset:4px;border-radius:8px}
+.cheia:active{background:#f09a2a}.fina:active span{color:var(--ouro)}
+.anima .cena{height:350svh}
+.anima .palco{position:sticky;top:0}
+/* tela deitada: ela à direita, o texto à esquerda */
+@media (min-aspect-ratio:9/10){
+  .texto:before{inset:auto 0 0;height:100svh;background:linear-gradient(90deg,rgb(28 5 8/.62),transparent 60%),linear-gradient(transparent 44%,rgb(28 5 8/.70) 78%,var(--vinho))}
+  .texto{padding:0 5vw max(5svh,12px)}
+  .frase{font-size:clamp(28px,min(5.6vw,9.4svh),96px)}
+}
+@media (min-width:700px) and (min-height:600px){.oficio{font-size:28px;line-height:36px}.chamada{font-size:22px;line-height:28px;min-height:58px}.cheia{padding-inline:28px}}
+@media (prefers-reduced-motion:reduce){.cheia,.fina span{transition:none}}
+/* sem texto: só a imagem, nem para o leitor de tela */
+.cega .texto>*{display:none!important}.cega .texto{height:36svh}

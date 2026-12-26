@@ -59,3 +59,4 @@ details.outras{margin-top:30px}details.outras>summary{list-style:none;cursor:poi
 #ver{min-width:44px;min-height:44px}
 #entrar h1{line-height:1}#entrar h1 span{display:block;font:400 1.5em/1.1 Ass,cursive;color:#f7dfae;letter-spacing:0;padding:.06em 0;margin-left:-.04em}
 .perfil .ass{font:400 36px/1.1 Ass,cursive;color:var(--ouro3);padding:.08em 0;letter-spacing:0}
+.sec{flex-wrap:wrap;row-gap:2px}.sec h2{white-space:nowrap}

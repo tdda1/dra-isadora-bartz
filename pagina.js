@@ -19,7 +19,7 @@ T.addEventListener('keydown', e => { const i = qual(e), n = T.children.length, d
 
 /* uma vez so, quando chega na tela */
 const ve = (s, t) => { const e = $(s); new IntersectionObserver((l, o) => { if (l.some(x => x.isIntersecting)) { e.classList.add('on'); o.disconnect(); } }, { threshold: t }).observe(e); };
-ve('.cada', .22); ve('.cresce', .4);
+ve('.guia', .08); ve('.cada', .22); ve('.cresce', .4);
 
 /* as frases acendem com a rolagem */
 let V = innerHeight; const fr = $$('.le').map(e => { e.innerHTML = e.textContent.trim().split(/\s+/).map(p => `<span>${p}</span>`).join(' '); return { e, s: [...e.children], n: -1, t: 0, h: 1 }; });

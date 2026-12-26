@@ -36,6 +36,26 @@ h2,.voz{font-weight:300;font-size:clamp(34px,4.3vw,66px);line-height:1.12;letter
 .chega .risco{opacity:1}.chega .risco path{animation:risca 1.1s cubic-bezier(.5,0,.2,1) forwards}
 @keyframes risca{to{stroke-dashoffset:0}}
 
+/* todos os links dela, juntos: os tres primeiros grandes, os outros em seguida */
+.guia{position:relative;padding:clamp(56px,7vw,110px) var(--lado) clamp(80px,9vw,150px)}
+.guia h2{font-size:clamp(28px,3vw,46px);margin-bottom:clamp(20px,3vw,44px)}
+.guia ul{column-count:2;column-gap:9vw}
+.guia li{break-inside:avoid}.guia li:nth-child(4){break-before:column}
+.guia a{display:block;padding:11px 0}
+.guia b{font-weight:300;font-size:clamp(25px,2vw,31px);line-height:1.18;letter-spacing:-.01em;background:linear-gradient(var(--ouro),var(--ouro)) 0 100%/0 1px no-repeat;transition:background-size .6s var(--sai),color .3s;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-bottom:3px}
+.guia li:nth-child(-n+3) b{font-size:clamp(39px,4.15vw,70px);line-height:1.08;letter-spacing:-.025em}
+.guia li:first-child b{color:var(--ouro)}
+.guia span{display:block;font-size:17px;color:#b9c8bb;margin-top:3px}
+.guia li:nth-child(-n+3) span{font-size:19px;margin-top:8px}.guia li:nth-child(-n+3) a{padding-bottom:26px}
+.guia a:active b{color:var(--ouro)}
+@media(hover:hover){.guia a:hover b{background-size:100% 1px;color:var(--ouro)}}
+.fio{position:absolute;z-index:-1;left:calc(50% - 3vw);top:-4%;width:6vw;height:108%;fill:none;stroke:var(--ouro);opacity:.3;pointer-events:none}
+.fio path{stroke-width:1.3;vector-effect:non-scaling-stroke}
+.guia{isolation:isolate}.guia i{font-style:normal}
+.js .guia li{opacity:0;transform:translateY(26px);transition:opacity .8s,transform 1s var(--sai)}.js .guia.on li{opacity:1;transform:none}
+.guia li:nth-child(2),.guia li:nth-child(5){transition-delay:.09s!important}.guia li:nth-child(3),.guia li:nth-child(6){transition-delay:.18s!important}.guia li:nth-child(n+7){transition-delay:.27s!important}
+.js .fio{clip-path:inset(0 0 100% 0);transition:clip-path 2.6s cubic-bezier(.4,0,.2,1)}.js .guia.on .fio{clip-path:inset(0)}
+
 /* cada rosto: a luz nasce do contorno dela */
 .cada{position:relative;display:grid;grid-template-columns:minmax(0,11fr) minmax(0,10fr);align-items:center;gap:0 4vw;padding:clamp(60px,8vw,130px) var(--lado) 0 0;background:radial-gradient(42% 44% at 28% 48%,#1d4e41,#0f3329 48%,#07181200 100%)}
 .ela{position:relative;width:100%;max-width:860px;aspect-ratio:1200/1400;justify-self:end;-webkit-mask-image:linear-gradient(#000 66%,#0000 97%);mask-image:linear-gradient(#000 66%,#0000 97%)}
@@ -97,6 +117,7 @@ h2,.voz{font-weight:300;font-size:clamp(34px,4.3vw,66px);line-height:1.12;letter
 .nb{white-space:nowrap}.fecho small{display:block;font-size:16px;color:#c9d3c6}
 
 @media(max-width:860px),(max-aspect-ratio:1/1){
+ .guia ul{columns:auto}.guia li:nth-child(4){break-before:auto;margin-top:24px}.guia li:nth-child(-n+3) a{padding:13px 0}.fio{left:auto;right:4px;width:18px;top:-3%}
  .cada,.castelo,.gestora{display:block;padding:0}
  .cada,.castelo{overflow-x:clip} .cada{padding-top:30px;background:radial-gradient(78% 30% at 50% 33%,#1d4e41,#0f3329 50%,#07181200 100%)}.ela svg path{stroke-width:4.4}.ela{width:112%;max-width:none;margin-left:-6%}
  .cada blockquote{position:relative;margin-top:-22vw;padding:0 var(--lado)}

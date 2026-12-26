@@ -5,6 +5,11 @@ const H = document.documentElement, $ = s => document.querySelector(s), $$ = s =
 const im = $('.abre img'), minimo = new Promise(r => setTimeout(r, 1000)), foto = im.decode ? im.decode().catch(() => {}) : Promise.resolve();
 Promise.race([Promise.all([minimo, foto]), new Promise(r => setTimeout(r, 2400))]).then(() => H.classList.remove('chega'));
 
+/* a segunda foto so vem depois da abertura: no primeiro toque ou rolagem, ou logo que a pagina termina de carregar */
+const vem = () => $$('[data-src]').forEach(i => { if (!i.getAttribute('src')) i.src = i.dataset.src; i.removeAttribute('data-src'); });
+['scroll', 'pointerdown', 'touchstart', 'keydown'].forEach(e => addEventListener(e, vem, { once: true, passive: true }));
+addEventListener('load', () => setTimeout(vem, 900));
+
 /* eu vim pelo */
 const T = $('.tres'), R = $('.resp');
 function escolhe(i, foco) { [...T.children].forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; R.children[k].classList.toggle('on', k === i); }); if (foco) T.children[i].focus(); }
